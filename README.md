@@ -176,4 +176,5 @@ Possible next steps for the project:
 ## Author
 
 Julia Smirnova
+
 Created as an educational project focused on machine learning and IT project management.
