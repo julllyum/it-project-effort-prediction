@@ -7,6 +7,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
+import matplotlib.pyplot as plt
 from sklearn.dummy import DummyRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
@@ -94,6 +95,50 @@ def main() -> None:
     }
 
     ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
+    
+    # Generate predictions for the test dataset
+    test_predictions = selected_model.predict(X_test)
+
+    # Create a plot: actual vs predicted values
+    plt.figure(figsize=(8, 6))
+
+    plt.scatter(
+        y_test,
+        test_predictions,
+        alpha=0.6,
+        label="Test projects"
+    )
+
+    # Ideal prediction line
+    min_value = min(y_test.min(), test_predictions.min())
+    max_value = max(y_test.max(), test_predictions.max())
+
+    plt.plot(
+        [min_value, max_value],
+        [min_value, max_value],
+        linestyle="--",
+        label="Ideal prediction"
+    )
+
+    plt.xlabel("Actual labor hours")
+    plt.ylabel("Predicted labor hours")
+    plt.title("Actual vs Predicted Project Labor Hours")
+
+    plt.legend()
+    plt.grid(True, alpha=0.3)
+    plt.tight_layout()
+
+    # Save the plot
+    plt.savefig(
+        ARTIFACTS_DIR / "prediction_vs_actual.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
+
+    plt.close()
+
+    print("Prediction plot saved: artifacts/prediction_vs_actual.png")
+
     joblib.dump(selected_model, ARTIFACTS_DIR / "best_model.joblib")
     joblib.dump(list(X.columns), ARTIFACTS_DIR / "feature_order.joblib")
     pd.DataFrame(results).T.to_csv(
