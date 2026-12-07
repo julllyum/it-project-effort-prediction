@@ -173,6 +173,12 @@ Possible next steps for the project:
 - Add visual reports for project managers.
 - Develop additional tools for project resource planning.
 
+## Project UI
+
+<img width="1470" height="800" alt="Снимок экрана 2026-12-07 в 22 52 42" src="https://github.com/user-attachments/assets/31bd71f3-064d-4514-b1e9-22655e1b0a34" />
+<img width="1470" height="800" alt="Снимок экрана 2026-12-07 в 22 54 40" src="https://github.com/user-attachments/assets/028bde33-3b5d-472a-b354-ffab10178185" />
+
+
 ## Author
 
 Julia Smirnova
